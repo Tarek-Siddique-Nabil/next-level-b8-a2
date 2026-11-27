@@ -1,36 +1,36 @@
 {
-    "compilerOptions": {
-        "rootDir": "./src",
-        "outDir": "./dist",
-        "module": "esnext",
-        "target": "esnext",
-        "moduleResolution": "bundler",
+	"compilerOptions": {
+		"rootDir": "./src",
+		"outDir": "./dist",
+		"module": "esnext",
+		"target": "esnext",
+		"moduleResolution": "bundler",
 
-        // For nodejs:
-        "lib": ["esnext"],
-        "types": ["node"],
+		// For nodejs:
+		"lib": ["esnext"],
+		"types": ["node"],
 
-        // Other Outputs
-        "sourceMap": true,
-        "declaration": true,
-        "declarationMap": true,
+		// Other Outputs
+		"sourceMap": true,
+		"declaration": true,
+		"declarationMap": true,
 
-        // Stricter Typechecking Options
-        "noUncheckedIndexedAccess": true,
-        "exactOptionalPropertyTypes": true,
+		// Stricter Typechecking Options
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
 
-        // Recommended Options
-        "strict": true,
-        "jsx": "react-jsx",
-        "isolatedModules": true,
-        "noUncheckedSideEffectImports": true,
-        "moduleDetection": "force",
-        "skipLibCheck": true,
-        "noImplicitAny": true,
-        "paths": {
-            "@/*": ["./src/*"]
-        }
-    },
-    "include": ["./src/*"],
-    "exclude": ["node_modules", "dist"]
+		// Recommended Options
+		"strict": true,
+		"jsx": "react-jsx",
+		"isolatedModules": true,
+		"noUncheckedSideEffectImports": true,
+		"moduleDetection": "force",
+		"skipLibCheck": true,
+		"noImplicitAny": true,
+		"paths": {
+			"@/*": ["./src/*"]
+		}
+	},
+	"include": ["./src/*"],
+	"exclude": ["node_modules", "dist"]
 }
