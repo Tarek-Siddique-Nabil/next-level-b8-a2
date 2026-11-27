@@ -1,27 +1,41 @@
 {
-  "name": "next-level-b8-a2",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.23.0",
-      "onFail": "download"
-    }
-  },
-  "packageManager": "pnpm@12.23.0",
-  "type": "module",
-  "dependencies": {
-    "express": "^5.3.0"
-  },
-  "devDependencies": {
-    "typescript": "^7.0.2"
-  }
+    "name": "next-level-b8-a2",
+    "type": "module",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1"
+    },
+    "author": "Tarek Siddique Nabil",
+    "keywords": [
+        "next-level-batch-08-assignment-02",
+        "typescript",
+        "express",
+        "node"
+    ],
+    "license": "ISC",
+    "devEngines": {
+        "packageManager": {
+            "name": "pnpm",
+            "version": "12.23.0",
+            "onFail": "download"
+        }
+    },
+    "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "express": "^5.3.0",
+        "jsonwebtoken": "^9.0.3",
+        "pg": "^8.23.1"
+    },
+    "devDependencies": {
+        "@types/cors": "^2.8.19",
+        "@types/express": "^5.0.6",
+        "@types/node": "^26.6.11",
+        "@types/pg": "^8.23.1",
+        "tsdown": "^0.23.7",
+        "typescript": "^7.0.2",
+        "zod": "^4.6.7"
+    },
+    "packageManager": "pnpm@12.23.0"
 }
