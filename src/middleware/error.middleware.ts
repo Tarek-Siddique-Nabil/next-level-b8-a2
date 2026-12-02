@@ -1,16 +1,20 @@
-import type { ErrorRequestHandler } from "express";
+import type { NextFunction, Request, Response } from "express";
 
-const errorMiddleware: ErrorRequestHandler = (
-	error,
-	_request,
-	response,
-	_next,
+const errorMiddleware = (
+    error: any,
+    _request: Request,
+    response: Response,
+    _next: NextFunction,
 ) => {
-	console.error(error);
-	response.status(500).json({
-		success: false,
-		message: "Internal server error",
-	});
+    console.error(error);
+    const statusCode = error.statusCode ?? 500;
+    const message = error.message || "Internal Server Error";
+    const errorDetails = error;
+
+    response.status(statusCode).send({
+        message,
+        error: errorDetails,
+    });
 };
 
 export default errorMiddleware;
