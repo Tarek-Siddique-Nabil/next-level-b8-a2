@@ -4,8 +4,8 @@
         email VARCHAR(150) UNIQUE NOT NULL,
         password TEXT NOT NULL,
         role VARCHAR(25) NOT NULL CHECK (role IN ('attendee', 'organizer')) DEFAULT  'attendee' ,
-        created_at TIMESTAMPZ DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMPZ DEFAULT CURRENT_TIMESTAMP
+        created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
     );
 
     CREATE TABLE IF NOT EXISTS events(
@@ -13,14 +13,14 @@
         title VARCHAR(100) NOT NULL,
         description TEXT NOT NULL,
         category VARCHAR(255) NOT NULL,
-        date TIMESTAMPZ NOT NULL,
+        date TIMESTAMPTZ NOT NULL,
         location VARCHAR(255) NOT NULL,
         total_seats INTEGER NOT NULL CHECK (total_seats > 0),
         available_seats INTEGER NOT NULL,
         price NUMERIC(10,2) NOT NULL CHECK(price >= 0),
         organizer_id UUID NOT NULL,
-        created_at TIMESTAMPZ DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMPZ DEFAULT CURRENT_TIMESTAMP,
+        created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
         -- relations
 
         FOREIGN KEY (organizer_id)
@@ -30,7 +30,7 @@
             available_seats >= 0
             AND available_seats <= total_seats
         )
-    )
+    );
 CREATE TABLE IF NOT EXISTS bookings (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     event_id UUID NOT NULL,
@@ -39,8 +39,8 @@ CREATE TABLE IF NOT EXISTS bookings (
                             CHECK(tickets_booked >0),
     total_price REAL NOT NULL,
     status VARCHAR(25) NOT NULL CHECK (status IN ('confirmed', 'cancelled')) DEFAULT 'confirmed',
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
 
     -- relations
 
@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS bookings (
     CHECK(
         total_price > 0
     )
-)
+);
 
 
  -- PGSQL FUNCTION
@@ -70,16 +70,19 @@ CREATE TABLE IF NOT EXISTS bookings (
 
 -- PGSQL TRIGGER FOR FUNCTION EXECUTION
 
+DROP TRIGGER IF EXISTS users_update_at ON users;
 CREATE TRIGGER users_update_at
 BEFORE UPDATE ON users
 FOR EACH ROW
 EXECUTE FUNCTION updated_at_funtion();
 
+DROP TRIGGER IF EXISTS events_update_at ON events;
 CREATE TRIGGER events_update_at
 BEFORE UPDATE ON events
 FOR EACH ROW
 EXECUTE FUNCTION updated_at_funtion();
 
+DROP TRIGGER IF EXISTS users_update_at ON bookings;
 CREATE TRIGGER users_update_at
 BEFORE UPDATE ON bookings
 FOR EACH ROW
