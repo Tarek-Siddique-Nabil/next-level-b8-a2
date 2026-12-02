@@ -1,6 +1,8 @@
 import dotenv from "dotenv";
 
-dotenv.config();
+dotenv.config({
+    path: ".env.local",
+});
 
 const required = (name: string): string => {
     const value = process.env[name];
