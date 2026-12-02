@@ -1,21 +1,23 @@
 import cors from "cors";
 import express, { type Express } from "express";
 import errorMiddleware from "@/middleware/error.middleware";
+import authRouter from "@/modules/auth/auth.routes";
 
 const app: Express = express();
 
-app.use(cors({ origin: "http://localhost:3000" }));
+app.use(cors({ origin: "*" }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-//  global error middleware
-app.use(errorMiddleware);
-
 // root path
 app.get("/", (_req, res) => {
-    res.send({
-        message: "Welcome From EventHive Assignment",
-    });
+	res.send({
+		message: "Welcome From EventHive Assignment",
+	});
 });
+
+app.use("/api/v1/auth", authRouter);
+
+app.use(errorMiddleware);
 
 export default app;
