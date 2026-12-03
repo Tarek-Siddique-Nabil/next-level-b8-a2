@@ -21,7 +21,7 @@ Replace these entries with the public service URL and the public Google Drive or
 2. Create `.env.local` from `.env.example` and set `DATABASE_URL` and a strong `JWT_SECRET`. If `.env.local` already exists, add any missing variables without replacing its existing values.
 3. Start the server with `pnpm dev`.
 
-The server reads `.env.local` for local development and applies `schema.sql` at startup. For a database that already has tables, apply the schema changes through a deliberate migration; `CREATE TABLE IF NOT EXISTS` does not convert an older schema.
+The server reads `.env.local` for local development and applies `schema.sql` at startup. If your database was created using the earlier UUID-based schema, back it up and run `migrations/001_uuid_to_integer_ids.sql` once before starting the updated app. The migration preserves users, events, and bookings while remapping their IDs and relationships. Do not run it against a fresh database or run it more than once.
 
 To create a production build, run `pnpm build`, then `pnpm start`. Set the same environment variables in the deployment platform.
 
