@@ -2,7 +2,7 @@ import type { RequestHandler } from "express";
 import { jwtHelpers } from "@/utils/jwt_helpers";
 
 export type AuthenticatedUser = {
-	id: string;
+	id: number;
 	role: "attendee" | "organizer";
 };
 
@@ -18,7 +18,8 @@ const isAuthenticatedUser = (value: unknown): value is AuthenticatedUser =>
 	typeof value === "object" &&
 	value !== null &&
 	"id" in value &&
-	typeof value.id === "string" &&
+	typeof value.id === "number" &&
+	Number.isInteger(value.id) &&
 	"role" in value &&
 	(value.role === "attendee" || value.role === "organizer");
 

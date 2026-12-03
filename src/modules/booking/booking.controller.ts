@@ -1,22 +1,17 @@
 import type { RequestHandler } from "express";
-import { bookingIdSchema, type CreateBookingInput } from "./booking.interface";
+import { AppError } from "@/utils/app-error";
+import { bookingIdSchema } from "./booking.interface";
 import { bookingService } from "./booking.service";
 
-class BookingRequestError extends Error {
-	constructor(
-		message: string,
-		readonly statusCode: number,
-	) {
-		super(message);
-		this.name = "BookingRequestError";
-	}
-}
-
 const parseBookingId = (id: unknown) => {
-	if (typeof id !== "string" || !bookingIdSchema.safeParse(id).success) {
-		throw new BookingRequestError("Invalid booking id", 400);
+	if (typeof id !== "string") {
+		throw new AppError("Invalid booking id", 400);
 	}
-	return id;
+	const result = bookingIdSchema.safeParse(id);
+	if (!result.success) {
+		throw new AppError("Invalid booking id", 400);
+	}
+	return result.data;
 };
 
 const create: RequestHandler = async (req, res, next) => {
@@ -28,13 +23,10 @@ const create: RequestHandler = async (req, res, next) => {
 			return;
 		}
 
-		const result = await bookingService.create(
-			req.body as CreateBookingInput,
-			req.user.id,
-		);
+		const result = await bookingService.create(req.body, req.user.id);
 		res.status(201).json({
 			success: true,
-			message: "Booking created successfully",
+			message: "Tickets booked successfully",
 			data: result,
 		});
 	} catch (error: unknown) {
@@ -55,29 +47,6 @@ const getAll: RequestHandler = async (req, res, next) => {
 		res.status(200).json({
 			success: true,
 			message: "Bookings retrieved successfully",
-			data: result,
-		});
-	} catch (error: unknown) {
-		next(error);
-	}
-};
-
-const getById: RequestHandler = async (req, res, next) => {
-	try {
-		if (!req.user) {
-			res
-				.status(401)
-				.json({ success: false, message: "Authentication required" });
-			return;
-		}
-
-		const result = await bookingService.getById(
-			parseBookingId(req.params.id),
-			req.user.id,
-		);
-		res.status(200).json({
-			success: true,
-			message: "Booking retrieved successfully",
 			data: result,
 		});
 	} catch (error: unknown) {
@@ -111,6 +80,5 @@ const cancel: RequestHandler = async (req, res, next) => {
 export const bookingController: {
 	create: RequestHandler;
 	getAll: RequestHandler;
-	getById: RequestHandler;
 	cancel: RequestHandler;
-} = { create, getAll, getById, cancel };
+} = { create, getAll, cancel };

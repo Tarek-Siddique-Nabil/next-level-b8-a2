@@ -7,26 +7,26 @@ import { createEventSchema, updateEventSchema } from "./event.interface";
 const eventRouter: ExpressRouter = Router();
 
 eventRouter.post(
-    "/",
-    authenticate,
-    requireOrganizer,
-    validateSchema(createEventSchema),
-    eventController.create,
+	"/",
+	authenticate,
+	requireOrganizer,
+	validateSchema(createEventSchema),
+	eventController.create,
 );
 eventRouter.get("/", eventController.getAll);
 eventRouter.get("/:id", eventController.getById);
 eventRouter.patch(
-    "/:id",
-    authenticate,
-    requireOrganizer,
-    validateSchema(updateEventSchema),
-    eventController.update,
+	"/:id",
+	authenticate,
+	requireOrganizer,
+	validateSchema(updateEventSchema),
+	eventController.update,
 );
 eventRouter.delete(
-    "/:id",
-    authenticate,
-    requireOrganizer,
-    eventController.delete,
+	"/:id",
+	authenticate,
+	requireOrganizer,
+	eventController.delete,
 );
 
 export default eventRouter;

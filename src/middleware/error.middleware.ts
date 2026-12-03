@@ -1,4 +1,5 @@
 import type { ErrorRequestHandler } from "express";
+import { AppError } from "@/utils/app-error";
 
 const errorMiddleware: ErrorRequestHandler = (
 	error: unknown,
@@ -7,21 +8,9 @@ const errorMiddleware: ErrorRequestHandler = (
 	_next,
 ) => {
 	console.error(error);
-	const statusCode =
-		typeof error === "object" &&
-		error !== null &&
-		"statusCode" in error &&
-		typeof error.statusCode === "number" &&
-		error.statusCode >= 400 &&
-		error.statusCode <= 599
-			? error.statusCode
-			: 500;
+	const statusCode = error instanceof AppError ? error.statusCode : 500;
 	const message =
-		statusCode === 500
-			? "Internal Server Error"
-			: error instanceof Error
-				? error.message
-				: "Request failed";
+		error instanceof AppError ? error.message : "Internal Server Error";
 
 	response.status(statusCode).json({
 		success: false,

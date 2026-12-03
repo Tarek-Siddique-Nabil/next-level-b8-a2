@@ -13,7 +13,6 @@ bookingRouter.post(
 	bookingController.create,
 );
 bookingRouter.get("/", authenticate, bookingController.getAll);
-bookingRouter.get("/:id", authenticate, bookingController.getById);
 bookingRouter.patch("/:id/cancel", authenticate, bookingController.cancel);
 
 export default bookingRouter;
