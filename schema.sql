@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS bookings (
     REFERENCES users(id),
 
     CHECK(
-        total_price > 0
+        total_price >= 0
     )
 );
 

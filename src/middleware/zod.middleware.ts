@@ -8,8 +8,11 @@ export const validateSchema = (schema: ZodType): RequestHandler => {
 		if (!validationResult.success) {
 			res.status(400).json({
 				success: false,
-				message: "Validation failed",
-				errors: validationResult.error.issues,
+				message: "Validation Error",
+				errors: validationResult.error.issues.map((issue) => ({
+					field: issue.path.join(".") || "body",
+					message: issue.message,
+				})),
 			});
 			return;
 		}
