@@ -1,27 +1,28 @@
 import { z } from "zod";
 
 export const userSchema = z.object({
-	name: z.string().min(1),
-	email: z.email(),
-	password: z.string().min(8),
-	role: z.enum(["attendee", "organizer"]).default("attendee"),
+    id: z.uuid(),
+    name: z.string().min(1),
+    email: z.email(),
+    password: z.string().min(8),
+    role: z.enum(["attendee", "organizer"]).default("attendee"),
+    created_at: z.date(),
+    updated_at: z.date(),
 });
 
-export const loginSchema = z.object({
-	email: z.email(),
-	password: z.string().min(1),
+export const signupSchema = userSchema.omit({
+    id: true,
+    created_at: true,
+    updated_at: true,
+});
+export const loginSchema = userSchema.pick({
+    email: true,
+    password: true,
+});
+export const registeredUser = userSchema.omit({
+    password: true,
 });
 
-export type SignupInput = z.infer<typeof userSchema>;
+export type SignupInput = z.infer<typeof signupSchema>;
 export type LoginInput = z.infer<typeof loginSchema>;
-export type User = {
-	id: string;
-	name: string;
-	email: string;
-	password: string;
-	role: "attendee" | "organizer";
-};
-export type RegisteredUser = Omit<User, "password"> & {
-	created_at: Date;
-	updated_at: Date;
-};
+export type RegisteredUser = z.infer<typeof registeredUser>;
